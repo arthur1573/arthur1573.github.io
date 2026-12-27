@@ -1,668 +1,164 @@
-<!-- A <meta name="viewport"> not only optimizes your app for mobile screen sizes,  -->
-<!-- but also prevents a 300 millisecond delay to user input. -->
-
-
-
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-<meta name="color-scheme" content="light dark">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-
+<meta name="description" content="Yatao（Arthur）的技术笔记：Linux、SSH、网络设备、Windows、部署、本地 AI，全部为可复制的手写笔记。">
+<meta name="color-scheme" content="light dark">
+<title>notes · arthur1573.github.io</title>
 <style>
-a:link {
-  color: green;
-  background-color: transparent;
-  text-decoration: none;
+:root { color-scheme: light dark; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  box-sizing: border-box; width: 100%; max-width: 46rem; margin: 0 auto;
+  padding: 1.25rem 1rem 4rem; overflow-wrap: break-word;
+  font: 16px/1.65 -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
 }
-a:visited {
-  color: orange;
-  background-color: transparent;
-  text-decoration: none;
+h1 { font-size: 1.5rem; margin: 0 0 .35rem; }
+.sub { color: #6a6a6a; font-size: .9rem; margin: 0 0 1.2rem; }
+nav.groups { margin: 0 0 1.6rem; font-size: .92rem; line-height: 2; }
+nav.groups a { margin-right: .9rem; }
+h2 { font-size: 1.05rem; margin: 1.9rem 0 .5rem; padding-bottom: .3rem;
+     border-bottom: 2px solid currentColor; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { padding: .18rem 0; }
+.date { color: #8a8a8a; font-size: .78rem; margin-left: .5rem; }
+.ext { font-size: .78rem; color: #8a8a8a; margin-left: .4rem; }
+a:link { color: green; text-decoration: none; }
+a:visited { color: orange; text-decoration: none; }
+a:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) {
+  a:link { color: #6dd36d; } a:visited { color: #e0a24f; }
+  .sub, .date, .ext { color: #9a9a9a; }
 }
+footer { margin-top: 3rem; font-size: .82rem; color: #8a8a8a; }
 </style>
-
-<title>
-arthur1573.github.io
-</title>
-
-
-
-
-
-
-
-
-
-<!-- add two fences -->
-<div style = "font-size: 1pt; border-top: Black 2pt solid; border-bottom: Black 1pt solid">&nbsp;
-</div>
-
-
-<!-- center text -->
-<center>
-<h1>
-<a href="about.html">
-notes for personal website log
-</a>
-</h1>
-</center>
-
-
-<br/>
-<br/>
-<br/>
-
-<h3>
-<div style="text-align:right;">
-<a href="#bottom" >go to bottom</a>
-</div>
-</h3>
-
-
-
-<br/>
-<h2>
-<a href = "linux_notes.html">
-linux note
-</a>
-</h2>
-
-
-<br/>
-
-
-<h2>
-<a href = "android_notes.html">
-android note
-</a>
-</h2>
-
-
-
-<br/>
-
-
-
-<h2>
-<a href = "gameshell_notes.html">
-gameshell note
-</a>
-</h2>
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "github_notes.html">
-github note
-</a>
-</h2>
-
-
-
-<br/>
-<h2>
-<a href = "vim_notes.html">
-vim note
-</a>
-</h2>
-
-<br/>
-<h2>
-<a href = "docker.txt">
-docker
-</a>
-</h2>
-
-
-<br/>
-<h2>
-<a href = "secure_shell.html">
-ssh note
-</a>
-</h2>
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "https://github.zhaoyatao.com/DataStructures-Algorithms-Python">
-python algorithm
-</a>
-</h2>
-<!--
-remove submodel, hard to play
--->
-
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "django_uwsgi_nginx_deploy_note.html">
-django uwsgi nginx
-</a>
-</h2>
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "django_gunicorn_nginx_server_setup_note.html">
-django note 2 | gunicorn + nginx server setup
-</a>
-</h2>
-
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "nginx_reverse_proxy.html">
-nginx note | reverse proxy
-</a>
-</h2>
-
-
-
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "github.txt">
-github.txt
-</a>
-</h2>
-
-
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "ssh_name.html">
-ssh note 3 | login as: ssh+name
-</a>
-</h2>
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "h3c_switch_commands.html">
-switch note | h3c switch commands
-</a>
-</h2>
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "putty_note.html">
-putty note
-</a>
-</h2>
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "SQL_Server_Profiler.html">
-sql server profiler note
-</a>
-</h2>
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "android_note_230321.html">
-android note 2 | get a screenshot in limit system
-
-</a>
-</h2>
-
-
-
-<br/>
-<h2>
-<a href = "h3c_note2.html">
-h3c note 2 | "are you ok?" an ip repeated
-</a>
-</h2>
-
-
-
-
-<br/>
-<h2>
-<a href = "ssh_note4.html">
-ssh note 4 | login as: normal user
-</a>
-</h2>
-
-
-
-<br/>
-<h2>
-<a href = "bios-setting.txt">
-bios note | uefi(gpt/guid) or legacy(mbr)
-</a>
-</h2>
-
-
-<br/>
-<h2>
-<a href = "hyper-v.txt">
-hyper-v 
-</a>
-</h2>
-
-
-
-<br/>
-<h2>
-<a href = "zabbix.txt">
-zabbix
-</a>
-</h2>
-
-
-<br/>
-<h2>
-<a href = "firewall.txt">
-firewall
-</a>
-</h2>
-
-
-
-
-<br/>
-<h2>
-<a href = "fedora-log.txt">
-fedora log
-</a>
-</h2>
-
-
-
-
-<br/>
-<h2>
-<a href = "vsftpd.txt">
-vsftpd
-</a>
-</h2>
-
-
-
-
-<br/>
-<h2>
-<a href = "sshd.txt">
-sshd
-</a>
-</h2>
-
-
-
-<br/>
-<h2>
-<a href = "iis-ftp.txt">
-iis-ftp
-</a>
-</h2>
-
-
-<br/>
-<h2>
-<a href = "donut.txt">
-donut.c
-</a>
-</h2>
-
-<!--
-<br/>
-<h2>
-<a href = "openvpn.txt">
-openvpn
-</a>
-</h2>
--->
-
-
-<br/>
-<h2>
-<a href = "cat.txt">
-cat.c
-</a>
-</h2>
-
-
-<br/>
-<h2>
-<a href = "switch_of_hyper-v.txt">
-switch of hyper-v
-</a>
-</h2>
-
-
-<br/>
-<h2>
-<a href = "netsh.txt">
-netsh
-</a>
-</h2>
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "nginx-security-linux.txt">
-nginx-security-linux.txt
-</a>
-</h2>
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "linux-status.txt">
-linux-status.txt
-</a>
-</h2>
-
-
-
-
-
-<br/>
-<h2>
-<a href = "kill.txt">
-kill.txt
-</a>
-</h2>
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "ssh-add.txt">
-ssh-add.txt
-</a>
-</h2>
-
-
-
-
-
-<br/>
-<h2>
-<a href = "linux-egg.txt">
-linux-egg.txt
-</a>
-</h2>
-
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "bash.txt">
-bash.txt
-</a>
-</h2>
-
-
-
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "llama.txt">
-llama.txt
-</a>
-</h2>
-
-
-
-
-<br/>
-<h2>
-<a href = "maxkb.txt">
-maxkb.txt
-</a>
-</h2>
-
-
-
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "https://rp.zhaoyatao.com">
-rp.zhaoyatao.com
-</a>
-</h2>
-
-
-
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "cloudflared.txt">
-cloudflared.txt
-</a>
-</h2>
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "vmware.txt">
-vmware.txt
-</a>
-</h2>
-
-
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "codespace.txt">
-codespace.txt
-</a>
-</h2>
-
-
-
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "windows.txt">
-windows.txt
-</a>
-</h2>
-
-
-
-
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "open-web-ui.txt">
-open-web-ui.txt
-</a>
-</h2>
-
-
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "linux-kernel.txt">
-linux-kernel.txt
-</a>
-</h2>
-
-
-
-
-<br/>
-<h2>
-<a href = "git.txt">
-git.txt
-</a>
-</h2>
-
-
-
-
-
-
-<br/>
-<h2>
-<a href = "hackweb.txt">
-hackweb.txt
-</a>
-</h2>
-
-
-
-
-
-
-
-
-
-
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-
-
-
-
-<div style = "font-size: 1pt; border-top: Black 1pt solid; border-bottom: Black 2pt solid">&nbsp;
-</div>
-
-
-
-<center>
-arthur1573.github.io
-</center>
-
-
-
-
-<h1>
-<div style="text-align:right;">
-<a href="#top">back to top</a>
-</div>
-</h1>
-
-<a name="bottom"></a>
-</h1>
-</br>
-</br>
+</head>
+<body>
+<h1>notes for personal website log</h1>
+<p class="sub">Yatao / Arthur 的手写笔记库 · 共 73 篇 · 纯静态、零依赖，命令可原样复制<br>
+<a href="about.html">关于作者</a> ·
+<a href="https://github.com/arthur1573/arthur1573.github.io" class="ext">源码仓库</a> ·
+<a href="https://github.com/arthur1573/DataStructures-Algorithms-Python" class="ext">python algorithm</a></p>
+
+<nav class="groups"><a href="#ops">运维</a> · <a href="#git">Git / GitHub</a> · <a href="#net">网络</a> · <a href="#win">Windows</a> · <a href="#deploy">部署</a> · <a href="#ai">本地 AI</a> · <a href="#android">Android</a> · <a href="#security">安全实验</a> · <a href="#misc">语言</a> · <a href="#about">关于</a></nav>
+
+  <h2 id="ops">运维 · Linux / SSH / Shell <span class="date">(13)</span></h2>
+  <ul>
+    <li><a href="linux-kernel.txt">linux 内核调试</a><span class="date">2024-11-25</span></li>
+    <li><a href="linux-egg.txt">linux 彩蛋</a><span class="date">2024-11-22</span></li>
+    <li><a href="linux.txt">linux 常用命令</a><span class="date">2024-08-20</span></li>
+    <li><a href="ssh-add.txt">ssh-add 与密钥代理</a><span class="date">2024-07-24</span></li>
+    <li><a href="bash.txt">bash</a><span class="date">2024-02-24</span></li>
+    <li><a href="kill.txt">kill / 进程</a><span class="date">2023-12-02</span></li>
+    <li><a href="linux-status.txt">linux 状态查看</a><span class="date">2023-11-15</span></li>
+    <li><a href="sshd.txt">sshd 配置</a><span class="date">2023-07-29</span></li>
+    <li><a href="ssh_note4.html">ssh note 4｜普通用户登录</a><span class="date">2023-03-25</span></li>
+    <li><a href="ssh_name.html">ssh note 3｜以用户名登录</a><span class="date">2023-02-17</span></li>
+    <li><a href="secure_shell.html">ssh note｜基础连接</a><span class="date">2023-01-16</span></li>
+    <li><a href="linux_notes.html">linux note｜debian / ubuntu</a><span class="date">2022-08-26</span></li>
+    <li><a href="vim_notes.html">vim note</a><span class="date">2022-06-12</span></li>
+  </ul>
+
+  <h2 id="git">Git / GitHub <span class="date">(5)</span></h2>
+  <ul>
+    <li><a href="git.txt">git</a><span class="date">2026-09-09</span></li>
+    <li><a href="github.txt">github</a><span class="date">2024-08-24</span></li>
+    <li><a href="github-submodule.txt">git submodule</a><span class="date">2024-05-07</span></li>
+    <li><a href="ssh_git_github.html">github（html 版，与 github.txt 同内容）</a><span class="date">2023-03-21</span></li>
+    <li><a href="github_notes.html">github note</a><span class="date">2022-06-06</span></li>
+  </ul>
+
+  <h2 id="net">网络 · 设备 / 内网穿透 / 远程 <span class="date">(10)</span></h2>
+  <ul>
+    <li><a href="sunlogin.txt">向日葵远控</a><span class="date">2024-11-24</span></li>
+    <li><a href="ngrok.txt">ngrok</a><span class="date">2024-10-09</span></li>
+    <li><a href="openvpn.txt">openvpn</a><span class="date">2024-09-26</span></li>
+    <li><a href="cloudflared.txt">cloudflared</a><span class="date">2024-08-24</span></li>
+    <li><a href="warp.txt">Cloudflare WARP</a><span class="date">2024-05-17</span></li>
+    <li><a href="steam++.txt">Watt Toolkit（steam++）</a><span class="date">2023-11-09</span></li>
+    <li><a href="netsh.txt">netsh</a><span class="date">2023-09-01</span></li>
+    <li><a href="firewall.txt">防火墙</a><span class="date">2023-07-20</span></li>
+    <li><a href="h3c_note2.html">h3c note 2｜IP 冲突排查</a><span class="date">2023-03-25</span></li>
+    <li><a href="h3c_switch_commands.html">h3c 交换机命令</a><span class="date">2023-02-18</span></li>
+  </ul>
+
+  <h2 id="win">Windows · 虚拟化 · 桌面 <span class="date">(12)</span></h2>
+  <ul>
+    <li><a href="windows.txt">windows</a><span class="date">2026-04-09</span></li>
+    <li><a href="docker-osx.txt">docker（macOS）</a><span class="date">2024-10-01</span></li>
+    <li><a href="docker-desktop.txt">docker desktop 代理</a><span class="date">2024-08-24</span></li>
+    <li><a href="hyper-v.txt">hyper-v</a><span class="date">2024-07-28</span></li>
+    <li><a href="codespace.txt">codespace</a><span class="date">2024-07-23</span></li>
+    <li><a href="sandbox.txt">Windows sandbox 跑游戏</a><span class="date">2024-06-04</span></li>
+    <li><a href="vmware.txt">vmware</a><span class="date">2024-05-31</span></li>
+    <li><a href="switch_of_hyper-v.txt">hyper-v 开关</a><span class="date">2023-08-03</span></li>
+    <li><a href="iis-ftp.txt">iis-ftp</a><span class="date">2023-07-30</span></li>
+    <li><a href="bios-setting.txt">bios｜UEFI(GPT) / Legacy(MBR)</a><span class="date">2023-07-10</span></li>
+    <li><a href="SQL_Server_Profiler.html">sql server profiler</a><span class="date">2023-07-06</span></li>
+    <li><a href="putty_note.html">putty note</a><span class="date">2023-03-05</span></li>
+  </ul>
+
+  <h2 id="deploy">部署 · Web 服务 <span class="date">(10)</span></h2>
+  <ul>
+    <li><a href="fedora.txt">fedora</a><span class="date">2025-07-18</span></li>
+    <li><a href="vsftpd.txt">vsftpd</a><span class="date">2025-06-21</span></li>
+    <li><a href="docker.txt">docker</a><span class="date">2024-12-10</span></li>
+    <li><a href="nginx.txt">nginx</a><span class="date">2024-08-24</span></li>
+    <li><a href="nginx-security-linux.txt">nginx 安全（linux）</a><span class="date">2023-09-13</span></li>
+    <li><a href="fedora-log.txt">fedora 日志处理</a><span class="date">2023-07-29</span></li>
+    <li><a href="zabbix.txt">zabbix</a><span class="date">2023-07-15</span></li>
+    <li><a href="django_uwsgi_nginx_deploy_note.html">django｜uwsgi + nginx 部署</a><span class="date">2023-01-21</span></li>
+    <li><a href="django_gunicorn_nginx_server_setup_note.html">django｜gunicorn + nginx 部署</a><span class="date">2023-01-21</span></li>
+    <li><a href="nginx_reverse_proxy.html">nginx｜反向代理</a><span class="date">2023-01-11</span></li>
+  </ul>
+
+  <h2 id="ai">本地 AI · 自建应用 <span class="date">(5)</span></h2>
+  <ul>
+    <li><a href="ollama.txt">ollama</a><span class="date">2024-09-26</span></li>
+    <li><a href="maxkb.txt">maxkb</a><span class="date">2024-09-26</span></li>
+    <li><a href="kotaemon.txt">kotaemon</a><span class="date">2024-09-26</span></li>
+    <li><a href="open-web-ui.txt">open-web-ui</a><span class="date">2024-08-24</span></li>
+    <li><a href="llama.txt">llama</a><span class="date">2024-05-07</span></li>
+  </ul>
+
+  <h2 id="android">Android · 掌上设备 <span class="date">(4)</span></h2>
+  <ul>
+    <li><a href="gameshell.txt">gameshell（txt）</a><span class="date">2024-08-20</span></li>
+    <li><a href="android_note_230321.html">android note 2｜受限系统截屏</a><span class="date">2023-03-21</span></li>
+    <li><a href="gameshell_notes.html">gameshell note</a><span class="date">2022-08-29</span></li>
+    <li><a href="android_notes.html">android note｜在电视上装软件</a><span class="date">2022-08-09</span></li>
+  </ul>
+
+  <h2 id="security">安全实验 <span class="date">(1)</span></h2>
+  <ul>
+    <li><a href="hackweb.txt">hackweb｜弱口令演练</a><span class="date">2026-07-09</span></li>
+  </ul>
+
+  <h2 id="misc">语言 · 杂记 · 小工具 <span class="date">(12)</span></h2>
+  <ul>
+    <li><a href="random-curl.py">随机密码服务（flask + curl）</a><span class="date">2025-07-18</span></li>
+    <li><a href="bohaishibei.txt">微语录抓取脚本（requests + bs4）</a><span class="date">2025-06-21</span></li>
+    <li><a href="rp.html">随机密码生成器（网页）</a><span class="date">2024-11-28</span></li>
+    <li><a href="donut.txt">donut.c</a><span class="date">2024-07-29</span></li>
+    <li><a href="cat.txt">cat.c</a><span class="date">2024-05-14</span></li>
+    <li><a href="randomPassword.py">随机密码（python）</a><span class="date">2024-05-07</span></li>
+    <li><a href="randomPassword.c">随机密码（c）</a><span class="date">2024-05-07</span></li>
+    <li><a href="randomPassword.txt">随机密码（python 文本版）</a><span class="date">2024-05-07</span></li>
+    <li><a href="example.html">空白页面模板</a><span class="date">2023-03-22</span></li>
+    <li><a href="haiku_zen_japan.html">haiku｜zen japan</a><span class="date">2022-06-05</span></li>
+    <li><a href="the_mystery_of_allegra.html">The Mystery of Allegra · Peter Foreman</a><span class="date">2022-06-05</span></li>
+    <li><a href="the_children_of_the_new_forest.html">The Children of the New Forest · Frederick Marryat</a><span class="date">2022-06-05</span></li>
+  </ul>
+
+  <h2 id="about">关于 <span class="date">(1)</span></h2>
+  <ul>
+    <li><a href="about.html">about me</a><span class="date">2022-09-10</span></li>
+  </ul>
+
+<footer>
+更新于 2026-12-16 · 内容按最后一次提交时间排序 · <a href="#top">回到顶部</a>
+</footer>
+<a name="top"></a>
+</body>
+</html>
