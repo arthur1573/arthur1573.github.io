@@ -68,7 +68,7 @@ git remote -v
 # done
 git init
 git add .
-git commit "update"
+git commit -m "update"
 git push
 
 
