@@ -8,83 +8,40 @@
 <link rel="canonical" href="https://zhaoyatao.com/putty_note">
 <meta name="color-scheme" content="light dark">
 <title>putty note · arthur1573.github.io</title>
+<style>
+:root { color-scheme: light dark; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  box-sizing: border-box; width: 100%; max-width: 46rem; margin: 0 auto;
+  padding: 1.5rem 1rem 3rem; overflow-wrap: break-word;
+  font: 16px/1.65 -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+}
+h1 { font-size: 1.45rem; margin: .1rem 0 .3rem; }
+.sub { color: #6a6a6a; font-size: .9rem; margin: 0 0 1.2rem; }
+nav { font-size: .9rem; margin: 0 0 1.4rem; }
+pre.note {
+  white-space: pre-wrap; word-break: break-word; tab-size: 4;
+  font: 13.5px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+  background: rgba(127,127,127,.07); border: 1px solid rgba(127,127,127,.18);
+  border-radius: 8px; padding: 1rem 1.1rem; margin: 0 0 1.4rem;
+}
+footer { margin: 2rem 0 0; font-size: .85rem; color: #6a6a6a; }
+a:link { color: #0a6b0a; text-decoration: none; }
+a:visited { color: #8a4b00; text-decoration: none; }
+a:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) {
+  body { background: #16181a; color: #e6e6e6; }
+  pre.note { border-color: #3a3f42; }
+  a:link { color: #65c466; }
+  a:visited { color: #d9a05b; }
+}
+</style>
 </head>
 <body>
 <a name="top"></a>
-
-
-<center>
-<div>
-<a href = "index.html">index</a>
-</div>
-</center>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-
-
-
-
-
-<div>
-<div style="text-align:right;">
-<a href="#bottom" >go to bottom</a>
-</div>
-</div>
-
-
-
-
-<center>
-<h1>
-putty note
-</h1>
-</center>
-
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-
-
-
-
-<head><meta name="color-scheme" content="light dark"></head>
-<pre style="word-wrap: break-word;white-space: pre-wrap;">
-
-
-
-
-how to use putty auto login a server
-
-
-
-
-
-
-
-
+<nav><a href="index.html">← 全部笔记</a> · <a href="search.html">搜索</a></nav>
+<h1>putty note</h1>
+<pre class="note">how to use putty auto login a server
 
 # 1
 // use password
@@ -92,24 +49,10 @@ how to use putty auto login a server
 in Desktop right click to create a shortcut
 New
     shortcut
-    "C:\Program Files\PuTTY\putty.exe" root@xxx.xxx.xxx.xxx -P xxx -pw xxxxxxxxxxx
-
+    &quot;C:\Program Files\PuTTY\putty.exe&quot; root@xxx.xxx.xxx.xxx -P xxx -pw xxxxxxxxxxx
 
 open shortcut
 //done
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 # 2
 // use ssh key
@@ -118,12 +61,8 @@ open PuTTYgen
 Action
     Generate
     move your mouse wildly
-    save the "Private key"
-    copy the "Public key" to your server's "authorized_key" file
-
-
-
-
+    save the &quot;Private key&quot;
+    copy the &quot;Public key&quot; to your server&#x27;s &quot;authorized_key&quot; file
 
 open PuTTY
 Connection
@@ -135,48 +74,15 @@ Connection
             Credentials
             Browse to add the Private key file for authentication
 
-
-
 Session
     Host Name: xxx.xxx.xxx.xxx
     Port: xxxxx
     Saved Session: mySession
         Save
 
-
 Open
 
-
-
-//done
-
-
-
-
-
-</pre>
-
-
-
-
-
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-
-
-
-<div>
-<div style="text-align:right;">
-<a href="#top">back to top</a>
-</div>
-</div>
-
-<a name="bottom"></a>
-</h1>
-</br>
-</br>
+//done</pre>
+<footer><a href="#top">回到顶部</a></footer>
 </body>
 </html>

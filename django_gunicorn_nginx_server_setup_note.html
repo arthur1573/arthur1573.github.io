@@ -8,166 +8,85 @@
 <link rel="canonical" href="https://zhaoyatao.com/django_gunicorn_nginx_server_setup_note">
 <meta name="color-scheme" content="light dark">
 <title>django | gunicorn + nginx 部署 · arthur1573.github.io</title>
+<style>
+:root { color-scheme: light dark; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  box-sizing: border-box; width: 100%; max-width: 46rem; margin: 0 auto;
+  padding: 1.5rem 1rem 3rem; overflow-wrap: break-word;
+  font: 16px/1.65 -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+}
+h1 { font-size: 1.45rem; margin: .1rem 0 .3rem; }
+.sub { color: #6a6a6a; font-size: .9rem; margin: 0 0 1.2rem; }
+nav { font-size: .9rem; margin: 0 0 1.4rem; }
+pre.note {
+  white-space: pre-wrap; word-break: break-word; tab-size: 4;
+  font: 13.5px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+  background: rgba(127,127,127,.07); border: 1px solid rgba(127,127,127,.18);
+  border-radius: 8px; padding: 1rem 1.1rem; margin: 0 0 1.4rem;
+}
+footer { margin: 2rem 0 0; font-size: .85rem; color: #6a6a6a; }
+a:link { color: #0a6b0a; text-decoration: none; }
+a:visited { color: #8a4b00; text-decoration: none; }
+a:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) {
+  body { background: #16181a; color: #e6e6e6; }
+  pre.note { border-color: #3a3f42; }
+  a:link { color: #65c466; }
+  a:visited { color: #d9a05b; }
+}
+</style>
 </head>
 <body>
 <a name="top"></a>
-
-
-<center>
-<div>
-<a href = "index.html">index</a>
-</div>
-</center>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-
-
-
-
-
-<div>
-<div style="text-align:right;">
-<a href="#bottom" >go to bottom</a>
-</div>
-</div>
-
-
-
-
-<center>
-<h1>
-django + gunicorn + nginx， server setup note</h1>
-</center>
-
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-
-
-
-
-<head><meta name="color-scheme" content="light dark"></head>
-<pre style="word-wrap: break-word;white-space: pre-wrap;">
-
-Django | server setup
+<nav><a href="index.html">← 全部笔记</a> · <a href="search.html">搜索</a></nav>
+<h1>django + gunicorn + nginx， server setup note</h1>
+<pre class="note">Django | server setup
 # source
-https://www.youtube.com/watch?v=YnrgBeIRtvo&ab_channel=DotJA
+https://www.youtube.com/watch?v=YnrgBeIRtvo&amp;ab_channel=DotJA
 
-
-
-
-
-
-
-<h2> # prepare knowledge </h2>
+ # prepare knowledge
 
 # kill a port:8000
 	lsof -i:8000
-	kill -9 "your port's       pid            wants to be killed"
-
-
+	kill -9 &quot;your port&#x27;s       pid            wants to be killed&quot;
 
 # kill a process:nginx
 	ps
-	kill -9 "your nginx's         pid           wants to be killed"
+	kill -9 &quot;your nginx&#x27;s         pid           wants to be killed&quot;
 
-
-
-
-
-
-
-
-
-
-
-
-<h2># install nginx & requirements</h2>
+# install nginx &amp; requirements
 
 apt install nginx
 apt install python3-venv
 
-
 python3 -m venv django_env
 source django_env/bin/activate
-
-
 
 pip list
 pip install django
 pip install gunicorn
 
-
-
-
-
-
-
-
-
-
-
-
-
-<h2> # start with setting Django </h2>
+ # start with setting Django
 
 django-admin startproject myproject
-
 
 cd myproject/
 pwd
 # /root/myproject
-
 
 mkdir static
 cd static
 pwd
 # /root/myproject/static
 
-
 nano myproject/setting.py
-# STATIC_URL = '/root/myproject/static/'
-
+# STATIC_URL = &#x27;/root/myproject/static/&#x27;
 
 nano myproject/myproject/settings.py
-# allowed host = ['xxx.xxx.xxx.xxx']
+# allowed host = [&#x27;xxx.xxx.xxx.xxx&#x27;]
 
-
-
-
-
-
-
-
-
-
-
-
-
-<h2> # edit this to setup gunicorn</h2>
+ # edit this to setup gunicorn
 
 cd myproject/
 # where the manage.py is here
@@ -175,51 +94,29 @@ cd myproject/
 pwd
 # /root/myproject
 
-
 nano gunicorn_config.py
 
 ####
-command = '/root/django_env/bin/gunicorn'
-pythonpath = '/root/myproject'
-bind = 'xxx.xxx.xxx.xxx:8000'
+command = &#x27;/root/django_env/bin/gunicorn&#x27;
+pythonpath = &#x27;/root/myproject&#x27;
+bind = &#x27;xxx.xxx.xxx.xxx:8000&#x27;
 workers = 3
 ####
-
-
-
 
 gunicorn -c gunicorn_config.py myproject.wsgi
 
 Ctrl + Z
 bg
 
+ # setup nginx
 
-
-
-
-
-
-
-
-
-
-
-<h2> # setup nginx </h2>
 service nginx start
-
-
-
-
-
-
-
 
 nano /etc/nginx/sites-available/myproject
 ####
 server {
 	listen 80;
 	server_name xxx.xxx.xxx.xxx;
-
 
 location /static/ {
 	root /root/myproject/static/;
@@ -232,75 +129,21 @@ location / {
 }
 ####
 
-
-
-
-
-
-
-
 cd /etc/nginx/sites-enabled
 
 ln -s /etc/nginx/sites-available/myproject
 
 systemctl restart nginx
 
-
-
-
-
-
-
 # make sure this foler: /etc/nginx/sites-enabled
 # only have 2 more link
-
-
-
-
 
 # open a brower, type in xxx.xxx.xxx.xxx
 done
 
-
-
-
-
 221125
 
-* 230108 update some chapters
-
-
-
-
-
-
-
-
-
-
-</pre>
-
-
-
-
-
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-
-
-
-<div>
-<div style="text-align:right;">
-<a href="#top">back to top</a>
-</div>
-</div>
-
-<a name="bottom"></a>
-</h1>
-</br>
-</br>
+* 230108 update some chapters</pre>
+<footer><a href="#top">回到顶部</a></footer>
 </body>
 </html>

@@ -8,83 +8,42 @@
 <link rel="canonical" href="https://zhaoyatao.com/django_uwsgi_nginx_deploy_note">
 <meta name="color-scheme" content="light dark">
 <title>django | uwsgi + nginx 部署 · arthur1573.github.io</title>
+<style>
+:root { color-scheme: light dark; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  box-sizing: border-box; width: 100%; max-width: 46rem; margin: 0 auto;
+  padding: 1.5rem 1rem 3rem; overflow-wrap: break-word;
+  font: 16px/1.65 -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+}
+h1 { font-size: 1.45rem; margin: .1rem 0 .3rem; }
+.sub { color: #6a6a6a; font-size: .9rem; margin: 0 0 1.2rem; }
+nav { font-size: .9rem; margin: 0 0 1.4rem; }
+pre.note {
+  white-space: pre-wrap; word-break: break-word; tab-size: 4;
+  font: 13.5px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+  background: rgba(127,127,127,.07); border: 1px solid rgba(127,127,127,.18);
+  border-radius: 8px; padding: 1rem 1.1rem; margin: 0 0 1.4rem;
+}
+footer { margin: 2rem 0 0; font-size: .85rem; color: #6a6a6a; }
+a:link { color: #0a6b0a; text-decoration: none; }
+a:visited { color: #8a4b00; text-decoration: none; }
+a:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) {
+  body { background: #16181a; color: #e6e6e6; }
+  pre.note { border-color: #3a3f42; }
+  a:link { color: #65c466; }
+  a:visited { color: #d9a05b; }
+}
+</style>
 </head>
 <body>
 <a name="top"></a>
-
-
-<center>
-<div>
-<a href = "index.html">index</a>
-</div>
-</center>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-
-
-
-
-
-<div>
-<div style="text-align:right;">
-<a href="#bottom" >go to bottom</a>
-</div>
-</div>
-
-
-
-
-<center>
-<h1>
-django + uwsgi + nginx， deploy note.html
-</h1>
-</center>
-
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-
-
-
-
-<head><meta name="color-scheme" content="light dark"></head>
-<pre style="word-wrap: break-word;white-space: pre-wrap;">
-
-
-# README
+<nav><a href="index.html">← 全部笔记</a> · <a href="search.html">搜索</a></nav>
+<h1>django + uwsgi + nginx， deploy note.html</h1>
+<pre class="note"># README
 # Setting up Django and your web server with uWSGI and nginx
 https://uwsgi.readthedocs.io/en/latest/tutorials/Django_and_nginx.html
-
-
-
-
-
-
-
-
 
 # prepare job
 pip install Django
@@ -93,85 +52,31 @@ cd mysite
 
 pip install uwsgi
 
-
 sudo apt-get install nginx
 # start nginx
-sudo /etc/init.d/nginx start    
-
-
-
-
-
-
-
-
-
+sudo /etc/init.d/nginx start
 
 // kill port
 lsof -i:8000
 kill -9 PID
 
-
-
-
-
-
 // kill ps
 kill -9 PID
 
-
-
-
-
-
-
-
-
-
 # vim setting.py add this
 import os
-ALLOWED_HOSTS = ["*"]
-STATIC_ROOT = os.path.join(BASE_DIR, "static/")
+ALLOWED_HOSTS = [&quot;*&quot;]
+STATIC_ROOT = os.path.join(BASE_DIR, &quot;static/&quot;)
 
-
-
-
-
-
-
-
-
-
-# run django's "hello, new world". easy way
+# run django&#x27;s &quot;hello, new world&quot;. easy way
 python3 manage.py runserver 0.0.0.0:8002
 # make sure, it will done
 # press Ctrl + C, to quit and stop the ps
-
 
 uwsgi --http :8002 --module mysite.wsgi
 # open a Brower: 166.12.21.140:8002
 # done :-)
 # Ctrl + C
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // hard way
 # CONFIGURE NGINX FOR YOUR SITE
@@ -181,41 +86,27 @@ uwsgi --http :8002 --module mysite.wsgi
 
 # Now create a file called mysite_nginx.conf in the /etc/nginx/sites-available/ directory, and put this in it:
 
-
-
-
-
 # Copy it into your project directory
 cd /etc/nginx
 ls
 cp uwsgi_params ~/mysite/uwsgi_params
 
-
-
-
-
 # create a file
 vim mysite_nginx.conf
-
-
-
-
-
 
 # mysite_nginx.conf
 # the upstream component nginx needs to connect to
 upstream django {
         # server unix:///path/to/your/mysite/mysite.sock; # for a file socket
-        server 127.0.0.1:8001; # for a web port socket (we'll use this first)
+        server 127.0.0.1:8001; # for a web port socket (we&#x27;ll use this first)
 }
-
 
 # configuration of the server
 server {
         # the port your site will be served on
         listen 8000;
         # the domain name it will serve for
-        server_name 166.12.21.140; # substitute your machine's IP address or FQDN
+        server_name 166.12.21.140; # substitute your machine&#x27;s IP address or FQDN
                 charset     utf-8;
 
 # max upload size
@@ -223,14 +114,12 @@ server {
 
 # Django media
                 location /media  {
-                        alias /mysite/media;  # your Django project's media files - amend as required
+                        alias /mysite/media;  # your Django project&#x27;s media files - amend as required
                 }
 
         location /static {
-                alias /mysite/static; # your Django project's static files - amend as required
+                alias /mysite/static; # your Django project&#x27;s static files - amend as required
         }
-
-
 
         # Finally, send all non-media requests to the Django server.
         location / {
@@ -239,45 +128,10 @@ server {
         }
 }
 
-
-
-
-
-
-
-
 uwsgi --socket :8001 --module mysite.wsgi
 # open 8000 port
 open a Brower: 166.12.21.140:8000
-done
-
-
-
-
-
-</pre>
-
-
-
-
-
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-
-
-
-<div>
-<div style="text-align:right;">
-<a href="#top">back to top</a>
-</div>
-</div>
-
-<a name="bottom"></a>
-</h1>
-</br>
-</br>
+done</pre>
+<footer><a href="#top">回到顶部</a></footer>
 </body>
 </html>

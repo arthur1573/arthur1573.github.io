@@ -8,156 +8,89 @@
 <link rel="canonical" href="https://zhaoyatao.com/linux_notes">
 <meta name="color-scheme" content="light dark">
 <title>linux note | debian / ubuntu · arthur1573.github.io</title>
+<style>
+:root { color-scheme: light dark; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  box-sizing: border-box; width: 100%; max-width: 46rem; margin: 0 auto;
+  padding: 1.5rem 1rem 3rem; overflow-wrap: break-word;
+  font: 16px/1.65 -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+}
+h1 { font-size: 1.45rem; margin: .1rem 0 .3rem; }
+.sub { color: #6a6a6a; font-size: .9rem; margin: 0 0 1.2rem; }
+nav { font-size: .9rem; margin: 0 0 1.4rem; }
+pre.note {
+  white-space: pre-wrap; word-break: break-word; tab-size: 4;
+  font: 13.5px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+  background: rgba(127,127,127,.07); border: 1px solid rgba(127,127,127,.18);
+  border-radius: 8px; padding: 1rem 1.1rem; margin: 0 0 1.4rem;
+}
+footer { margin: 2rem 0 0; font-size: .85rem; color: #6a6a6a; }
+a:link { color: #0a6b0a; text-decoration: none; }
+a:visited { color: #8a4b00; text-decoration: none; }
+a:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) {
+  body { background: #16181a; color: #e6e6e6; }
+  pre.note { border-color: #3a3f42; }
+  a:link { color: #65c466; }
+  a:visited { color: #d9a05b; }
+}
+</style>
 </head>
 <body>
 <a name="top"></a>
-
-<center>
-<div>
-<a href = "index.html">index</a>
-</div>
-</center>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-
-
-
-<center>
+<nav><a href="index.html">← 全部笔记</a> · <a href="search.html">搜索</a></nav>
 <h1>linux notes</h1>
-<h3>debian ubuntu</h3>
-</center>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
+<p class="sub">debian ubuntu</p>
+<pre class="note">// password must be right click(mouse input) on cmd.exe
 
-<h2>
-</br>// password must be right click(mouse input) on cmd.exe
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>create a new user in linux server
-</br>// create a new user ar, and ar can use sudo command 
-</br><code>useradd -G sudo -m ar -s /bin/bash</code>
-</br>
-</br>//change password 
-</br>
-<code>passwd ar</code>
-</br>
-</br>done
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>// create a new port to connect linux ubuntu server
-</br>// added port in this file:
-</br>
-<code>vim /etc/ssh/sshd_config</code>
-</br>
-</br>//uncomment the port or add a new line to add other port
-</br>
-</br>//then you can use the 2222 port by ssh method on putty
-</br>
-<code>ufw allow 2222</code>
-</br>
-</br>
-</br>done
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
+create a new user in linux server
+
+// create a new user ar, and ar can use sudo command
+
+useradd -G sudo -m ar -s /bin/bash
+
+//change password
+
+passwd ar
+
+done
+
+// create a new port to connect linux ubuntu server
+
+// added port in this file:
+
+vim /etc/ssh/sshd_config
+
+//uncomment the port or add a new line to add other port
+
+//then you can use the 2222 port by ssh method on putty
+
+ufw allow 2222
+
+done
+
 // install a openvpn on linux ubuntu server
-</br>
-<code>wget https://git.io/vpn -O openvpn-install.sh && bash openvpn-install.sh</code>
-</br>
-</br>// cat .ovpn file in server
-</br>// copy it to local windows client
-</br>
-</br>// download openvpn 
-</br>// import server's .ovpn file
-</br>
-</br>done
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>
-</br>// one mote thing:
-</br>// open python env
-</br>// root@Debian:~/env/bin# 
-</br>
-<code>source activate</code>
-</br>
-</br>
-</br>
 
-</h2>
+wget https://git.io/vpn -O openvpn-install.sh &amp;&amp; bash openvpn-install.sh
 
-<center>
-<div>
-<a href="#top">back to top</a>
-</div>
-</center>
+// cat .ovpn file in server
+
+// copy it to local windows client
+
+// download openvpn
+
+// import server&#x27;s .ovpn file
+
+done
+
+// one mote thing:
+
+// open python env
+
+// root@Debian:~/env/bin#
+
+source activate</pre>
+<footer><a href="#top">回到顶部</a></footer>
 </body>
 </html>

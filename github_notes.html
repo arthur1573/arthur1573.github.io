@@ -8,139 +8,128 @@
 <link rel="canonical" href="https://zhaoyatao.com/github_notes">
 <meta name="color-scheme" content="light dark">
 <title>github note · arthur1573.github.io</title>
+<style>
+:root { color-scheme: light dark; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  box-sizing: border-box; width: 100%; max-width: 46rem; margin: 0 auto;
+  padding: 1.5rem 1rem 3rem; overflow-wrap: break-word;
+  font: 16px/1.65 -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+}
+h1 { font-size: 1.45rem; margin: .1rem 0 .3rem; }
+.sub { color: #6a6a6a; font-size: .9rem; margin: 0 0 1.2rem; }
+nav { font-size: .9rem; margin: 0 0 1.4rem; }
+pre.note {
+  white-space: pre-wrap; word-break: break-word; tab-size: 4;
+  font: 13.5px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+  background: rgba(127,127,127,.07); border: 1px solid rgba(127,127,127,.18);
+  border-radius: 8px; padding: 1rem 1.1rem; margin: 0 0 1.4rem;
+}
+footer { margin: 2rem 0 0; font-size: .85rem; color: #6a6a6a; }
+a:link { color: #0a6b0a; text-decoration: none; }
+a:visited { color: #8a4b00; text-decoration: none; }
+a:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) {
+  body { background: #16181a; color: #e6e6e6; }
+  pre.note { border-color: #3a3f42; }
+  a:link { color: #65c466; }
+  a:visited { color: #d9a05b; }
+}
+</style>
 </head>
 <body>
 <a name="top"></a>
+<nav><a href="index.html">← 全部笔记</a> · <a href="search.html">搜索</a></nav>
+<h1>github notes</h1>
+<pre class="note">// automatically commit
 
-<center>
-<div>
-<a href = "index.html">index</a>
-</div>
-</center>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
+// create new .txt file, and copy these commands in it:
 
+@echo off
 
+ECHO GIT ADD .
 
+git add .
 
-<center>
-<h1>
-github notes
-</h1>
-</center>
+@echo,
 
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
+ECHO GIT COMMIT
 
+git commit -m &quot;Auto-committed on %date%&quot;
 
-<h2>
-<br/>
-<br/>// automatically commit 
-<br/>// create new .txt file, and copy these commands in it:
-<br/>
-<code>
-<br/>@echo off
-<br/>
-<br/>ECHO GIT ADD .
-<br/>git add .
-<br/>@echo,
-<br/>
-<br/>ECHO GIT COMMIT
-<br/>git commit -m "Auto-committed on %date%"
-<br/>@echo,
-<br/>
-<br/>ECHO GIT PUSH
-<br/>git push
-<br/>@echo,
-<br/>
-<br/>PAUSE
-</code>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>// rename the file
-<br/>push.bat
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>// if you have multiple repository:
-<br/>
-<code>
-<br/>@echo off
-<br/>
-<br/>for /d %%i in (%cd%\*) do (
-<br/>    
-<br/>&nbsp;echo "%%i"
-<br/>&nbsp;cd "%%i"
-<br/>&nbsp;echo ----------
-<br/>&nbsp;echo git status
-<br/>&nbsp;git status
-<br/>&nbsp;echo ----------
-<br/>&nbsp;echo git init
-<br/>&nbsp;git init
-<br/>&nbsp;echo ----------
-<br/>&nbsp;echo git add .
-<br/>&nbsp;git add .
-<br/>&nbsp;echo ----------
-<br/>&nbsp;echo git commit -m "auto-committed on %date%"   
-<br/>&nbsp;git commit -m "auto-committed on %date%"   
-<br/>&nbsp;echo ----------
-<br/>&nbsp;echo git push
-<br/>&nbsp;git push
-<br/>&nbsp;echo ----------
-<br/>&nbsp;echo ----------
-<br/>&nbsp;echo ----------
-<br/>&nbsp;echo ----------
-<br/>&nbsp;echo ----------  
-<br/>)
-<br/>
-<br/>cd ..
-<br/>pause
-</code>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>// rename the file
-<br/>git.bat
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-</h2>
-<center>
-<div>
-<a href="#top">Back to Top</a>
-</div>
-</center>
+@echo,
+
+ECHO GIT PUSH
+
+git push
+
+@echo,
+
+PAUSE
+
+// rename the file
+
+push.bat
+
+// if you have multiple repository:
+
+@echo off
+
+for /d %%i in (%cd%\*) do (
+
+ echo &quot;%%i&quot;
+
+ cd &quot;%%i&quot;
+
+ echo ----------
+
+ echo git status
+
+ git status
+
+ echo ----------
+
+ echo git init
+
+ git init
+
+ echo ----------
+
+ echo git add .
+
+ git add .
+
+ echo ----------
+
+ echo git commit -m &quot;auto-committed on %date%&quot;
+
+ git commit -m &quot;auto-committed on %date%&quot;
+
+ echo ----------
+
+ echo git push
+
+ git push
+
+ echo ----------
+
+ echo ----------
+
+ echo ----------
+
+ echo ----------
+
+ echo ----------
+
+)
+
+cd ..
+
+pause
+
+// rename the file
+
+git.bat</pre>
+<footer><a href="#top">回到顶部</a></footer>
 </body>
 </html>

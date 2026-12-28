@@ -8,147 +8,84 @@
 <link rel="canonical" href="https://zhaoyatao.com/secure_shell">
 <meta name="color-scheme" content="light dark">
 <title>ssh note · arthur1573.github.io</title>
+<style>
+:root { color-scheme: light dark; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  box-sizing: border-box; width: 100%; max-width: 46rem; margin: 0 auto;
+  padding: 1.5rem 1rem 3rem; overflow-wrap: break-word;
+  font: 16px/1.65 -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+}
+h1 { font-size: 1.45rem; margin: .1rem 0 .3rem; }
+.sub { color: #6a6a6a; font-size: .9rem; margin: 0 0 1.2rem; }
+nav { font-size: .9rem; margin: 0 0 1.4rem; }
+pre.note {
+  white-space: pre-wrap; word-break: break-word; tab-size: 4;
+  font: 13.5px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+  background: rgba(127,127,127,.07); border: 1px solid rgba(127,127,127,.18);
+  border-radius: 8px; padding: 1rem 1.1rem; margin: 0 0 1.4rem;
+}
+footer { margin: 2rem 0 0; font-size: .85rem; color: #6a6a6a; }
+a:link { color: #0a6b0a; text-decoration: none; }
+a:visited { color: #8a4b00; text-decoration: none; }
+a:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) {
+  body { background: #16181a; color: #e6e6e6; }
+  pre.note { border-color: #3a3f42; }
+  a:link { color: #65c466; }
+  a:visited { color: #d9a05b; }
+}
+</style>
 </head>
 <body>
 <a name="top"></a>
+<nav><a href="index.html">← 全部笔记</a> · <a href="search.html">搜索</a></nav>
+<h1>Secure Shell(SSH)</h1>
+<pre class="note">// windows 11 users want to use ssh in cmd&#x27;s windows, you need to add an optional feature: OpenSSH Client
 
+// step by strp, this note will help you setting up a ssh connection. whatever a diratory in your local client (windows11)
 
-<center>
-<div>
-<a href = "index.html">index</a>
-</div>
-</center>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
+// run cmd.exe:
 
+ssh-keygen
 
+// copy file to linux server
 
+// note: remove my folder: C:\Users\Administrator\.ssh&gt;
 
+C:\Users\Administrator\.ssh&gt;scp windows11_id_rsa.pub root@xx.xxx.x.xx:~/.ssh
 
-<div>
-<div style="text-align:right;">
-<a href="#bottom" >go to bottom</a>
-</div>
-</div>
+// login your server with password this time
 
+ssh root@xx.xxx.x.xx
 
+// get into your server&#x27;s .ssh folder
 
+cd .ssh
 
-<center>
-<h1>
-Secure Shell(SSH)
-</h1>
-</center>
+//copy public key file to the configuration file of ssh
 
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
+cat windows11_id_rsa.pub &gt;&gt; authorized_keys
 
+// login your server with private key
 
+ssh root@xx.xxx.x.xx -i &quot;C:\Users\Administrator\.ssh\windows11_id_rsa&quot;
 
+// note: use private key as password to login your server with public key
 
+// server use your public key to encrypt data, so you use private key open it.
 
-<h2>
+done
 
+one more thing:
 
-<br/>// windows 11 users want to use ssh in cmd's windows, you need to add an optional feature: OpenSSH Client
-<br/>
-<br/>// step by strp, this note will help you setting up a ssh connection. whatever a diratory in your local client (windows11) 
-<br/>// run cmd.exe: 
-<br/>ssh-keygen 
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>// copy file to linux server 
-<br/>// note: remove my folder: C:\Users\Administrator\.ssh>
-<br/>C:\Users\Administrator\.ssh>scp windows11_id_rsa.pub root@xx.xxx.x.xx:~/.ssh 
-<br/>
-<br/>
-<br/>
-<br/>// login your server with password this time
-<br/>ssh root@xx.xxx.x.xx
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>// get into your server's .ssh folder
-<br/>cd .ssh
-<br/>
-<br/>
-<br/>
-<br/>//copy public key file to the configuration file of ssh
-<br/>cat windows11_id_rsa.pub >> authorized_keys 
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>// login your server with private key 
-<br/>ssh root@xx.xxx.x.xx -i "C:\Users\Administrator\.ssh\windows11_id_rsa" 
-<br/>
-<br/>
-<br/>// note: use private key as password to login your server with public key 
-<br/>// server use your public key to encrypt data, so you use private key open it. 
-<br/>
-<br/>done 
-<br/>
-<br/>
-<br/>
-<br/>one more thing:
-<br/>// create a file: root.bat
-<br/>// run it, login, without password and '-i "C:\Users\Administrator\.ssh\windows11_id_rsa" '
-<br/>ssh-add windows11_id_rsa
-<br/>ssh root@xxx.xx.x.xx
-<br/>
-<br/>
-<br/>
-<br/>
-</h2>
+// create a file: root.bat
 
+// run it, login, without password and &#x27;-i &quot;C:\Users\Administrator\.ssh\windows11_id_rsa&quot; &#x27;
 
+ssh-add windows11_id_rsa
 
-
-
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-
-
-
-<div>
-<div style="text-align:right;">
-<a href="#top">back to top</a>
-</div>
-</div>
-
-<a name="bottom"></a>
-</h1>
-</br>
-</br>
+ssh root@xxx.xx.x.xx</pre>
+<footer><a href="#top">回到顶部</a></footer>
 </body>
 </html>

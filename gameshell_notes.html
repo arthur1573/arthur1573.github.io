@@ -8,258 +8,173 @@
 <link rel="canonical" href="https://zhaoyatao.com/gameshell_notes">
 <meta name="color-scheme" content="light dark">
 <title>gameshell note · arthur1573.github.io</title>
+<style>
+:root { color-scheme: light dark; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  box-sizing: border-box; width: 100%; max-width: 46rem; margin: 0 auto;
+  padding: 1.5rem 1rem 3rem; overflow-wrap: break-word;
+  font: 16px/1.65 -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+}
+h1 { font-size: 1.45rem; margin: .1rem 0 .3rem; }
+.sub { color: #6a6a6a; font-size: .9rem; margin: 0 0 1.2rem; }
+nav { font-size: .9rem; margin: 0 0 1.4rem; }
+pre.note {
+  white-space: pre-wrap; word-break: break-word; tab-size: 4;
+  font: 13.5px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+  background: rgba(127,127,127,.07); border: 1px solid rgba(127,127,127,.18);
+  border-radius: 8px; padding: 1rem 1.1rem; margin: 0 0 1.4rem;
+}
+footer { margin: 2rem 0 0; font-size: .85rem; color: #6a6a6a; }
+a:link { color: #0a6b0a; text-decoration: none; }
+a:visited { color: #8a4b00; text-decoration: none; }
+a:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) {
+  body { background: #16181a; color: #e6e6e6; }
+  pre.note { border-color: #3a3f42; }
+  a:link { color: #65c466; }
+  a:visited { color: #d9a05b; }
+}
+</style>
 </head>
 <body>
 <a name="top"></a>
+<nav><a href="index.html">← 全部笔记</a> · <a href="search.html">搜索</a></nav>
+<h1>gameshell notes</h1>
+<p class="sub">windows subsystem for linux(wsl)</p>
+<pre class="note">on windows10
 
+// if you want to play this game please go to official website:
 
+https://github.com/phyver/GameShell
 
+// install windows subsystem for linux, and restart windows10
 
-<center>
-<div>
-<a href = "index.html">index</a>
-</div>
-</center>
+Command Prompt(Admin)
 
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
+wsl --install
 
+// download this game to wsl: you can try this command
 
+cd /tem
 
+wget https://github.com/phyver/GameShell/releases/download/latest/gameshell.sh
 
-<center>
-<h1>
-gameshell notes
-</h1>
-<h3>
-windows subsystem for linux(wsl)
-</h3>
-</center>
+bash gameshell.sh
 
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
+// do not mkdir a new folder to run this game, because linux will complain to you: permission denied.
 
+open wsl folder
 
-<h2>
-<br/>on windows10
-<br/>// if you want to play this game please go to official website:
-<br/>https://github.com/phyver/GameShell
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>// install windows subsystem for linux, and restart windows10
-<br/>Command Prompt(Admin)
-<br/>wsl --install
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>// download this game to wsl: you can try this command 
-<br/>
-<code>cd /tem
-<br/>wget https://github.com/phyver/GameShell/releases/download/latest/gameshell.sh
-<br/>bash gameshell.sh
-</code>
-<br/>// do not mkdir a new folder to run this game, because linux will complain to you: permission denied.
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>open wsl folder
-<br/>explorer.exe .
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>// change wsl root password:
-<br/>// Open cmd.exe
-<br/>wsl -u root
-<br/>passwd root
-<br/>exit
-<br/>wsl
-<br/>su
-<br/>
-<br/>// done
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>mission 11
-<br/>list *spider*
-<br/>rm *spider*
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>mission 19
-<br/>tree
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>Mission 28
-<br/> kill [pid]
-<br/> kill -s KILL [pid]
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>Mission 33
-<br/>grep -l -i gsh grimoire_*
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>Mission 34
-<br/>./merlin 2> err
-<br/>gsh check < err
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>Mission 35
-<br/>ls -a -l
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>Mission 36
-<br/>cp crown ~/Forest/Hut/Chest/
-<br/>---
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>Mission 37
-<br/>find -type f
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>Mission 38
-<br/>find -type f | xargs grep diamond
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>Mission 40
-<br/>ls | xargs grep King
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>Mission 41
-<br/>ls | xargs grep -v PAID | wc
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>Mission 42
-<br/>tr ‘m-za-l’ ‘a-z’ < secret_message
-<br/>
-<br/>ROT1:
-<br/>tr ‘b-za-aB-ZA-A’ ‘a-zA-Z’ < secret_message
-<br/>
-<br/>ROT2:
-<br/>tr ‘c-za-bC-ZA-B’ ‘a-zA-Z’ < secret_message
-<br/>ROT26…
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>CONGRATULATIONS! 
-<br/>You have finished all the missions.  
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>one more thing:
-<br/>// if you want to push to github again in a local folder(already cloned)
-<br/>ssh-keygen -t ed25519 -C "your_email@example.com"
-<br/>// manual add this public key to your website account 
-<br/>// manual add the private key to local client
-<br/>ssh-add [path/file]
-<br/>
-<br/>
-<br/>
-<br/>// enjoy github
-<br/>git init
-<br/>git add .
-<br/>git commit -m update
-<br/>git push
-<br/>
-<br/>
-<br/>
-</h2>
+explorer.exe .
 
-<center>
-<div>
-<a href="#top">Back to Top</a>
-</div>
-</center>
+// change wsl root password:
+
+// Open cmd.exe
+
+wsl -u root
+
+passwd root
+
+exit
+
+wsl
+
+su
+
+// done
+
+mission 11
+
+list *spider*
+
+rm *spider*
+
+mission 19
+
+tree
+
+Mission 28
+
+ kill [pid]
+
+ kill -s KILL [pid]
+
+Mission 33
+
+grep -l -i gsh grimoire_*
+
+Mission 34
+
+./merlin 2&gt; err
+
+gsh check &lt; err
+
+Mission 35
+
+ls -a -l
+
+Mission 36
+
+cp crown ~/Forest/Hut/Chest/
+
+---
+
+Mission 37
+
+find -type f
+
+Mission 38
+
+find -type f | xargs grep diamond
+
+Mission 40
+
+ls | xargs grep King
+
+Mission 41
+
+ls | xargs grep -v PAID | wc
+
+Mission 42
+
+tr ‘m-za-l’ ‘a-z’ &lt; secret_message
+
+ROT1:
+
+tr ‘b-za-aB-ZA-A’ ‘a-zA-Z’ &lt; secret_message
+
+ROT2:
+
+tr ‘c-za-bC-ZA-B’ ‘a-zA-Z’ &lt; secret_message
+
+ROT26…
+
+CONGRATULATIONS!
+
+You have finished all the missions.
+
+one more thing:
+
+// if you want to push to github again in a local folder(already cloned)
+
+ssh-keygen -t ed25519 -C &quot;your_email@example.com&quot;
+
+// manual add this public key to your website account
+
+// manual add the private key to local client
+
+ssh-add [path/file]
+
+// enjoy github
+
+git init
+
+git add .
+
+git commit -m update
+
+git push</pre>
+<footer><a href="#top">回到顶部</a></footer>
 </body>
 </html>
