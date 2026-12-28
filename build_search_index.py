@@ -62,6 +62,20 @@ def main() -> None:
             'text': text,
         })
 
+    # 首页只列了小说目录页，分章页按文件前缀补齐，否则章节正文搜不到
+    for f in sorted(ROOT.glob('i_dont_believe_a_word_you_say_*.html')):
+        if any(d['url'] == f.name for d in docs):
+            continue
+        raw = f.read_text(encoding='utf-8')
+        h1 = re.search(r'<h1>(.*?)</h1>', raw, re.S)
+        docs.append({
+            'url': f.name,
+            'title': re.sub(r'\s+', ' ', html.unescape(h1.group(1))).strip() if h1 else f.stem,
+            'group': '小说 · 长篇',
+            'date': '2026-12-28',
+            'text': strip_html(raw)[:LIMIT],
+        })
+
     out = ROOT / 'search-index.json'
     out.write_text(json.dumps(docs, ensure_ascii=False, separators=(',', ':')),
                    encoding='utf-8')

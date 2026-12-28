@@ -18,6 +18,9 @@ pages = []
 for l in re.findall(r'<li><a href="([^"#]+)"', idx):
     if l.endswith(".html") and os.path.isfile(l) and l not in EXCLUDE and l not in pages:
         pages.append(l)
+for f in sorted(os.listdir(".")):
+    if f.endswith(".html") and f not in EXCLUDE and f not in pages:
+        pages.append(f)   # 首页未逐条列出的页面（如文章分章页）也要进 sitemap
 for extra in ("index.html", "about.html", "search.html", "rp.html"):
     if extra not in pages and extra not in EXCLUDE:
         pages.append(extra)
