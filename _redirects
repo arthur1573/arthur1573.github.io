@@ -1,0 +1,3 @@
+# 已删除或改名的旧地址 -> 新地址（Cloudflare Pages 生效，GitHub Pages 忽略此文件）
+/ssh_git_github.html  /github.txt  301
+/ssh_git_github       /github.txt  301
