@@ -2,7 +2,7 @@
 
 个人技术笔记站点。纯静态文件，没有构建步骤，仓库根目录即站点根目录。
 
-共 76 个文件：24 个 HTML 页面、47 个 TXT 原始笔记、若干配套脚本。
+共 80 个文件：26 个 HTML 页面、47 个 TXT 原始笔记、若干配套脚本与站点配置文件。
 
 ## 站点入口
 
@@ -21,7 +21,20 @@
 - `search.html` — 站内搜索页，纯前端匹配，数据来自 `search-index.json`
 - `search-index.json` — 搜索索引（标题、分组、日期、正文摘要），由脚本生成
 - `build_search_index.py` — 从 `index.html` 目录结构重新生成索引
+- `build_sitemap.py` — 从 `index.html` 目录结构生成 `sitemap.xml`
+- `404.html` — 找不到页面时返回的页面，含常用入口
+- `favicon.ico` — 站点图标
+- `robots.txt` — 允许全站抓取，指向 `sitemap.xml`
+- `sitemap.xml` — 24 条页面地址，URL 为无后缀形式
 - `*.py` / `*.c` — 与笔记配套的小脚本
+
+## URL 规范
+
+站内链接统一写成 `foo.html`，在两个入口都能直接打开。Cloudflare Pages 会把 `foo.html` 308 到无后缀的 `foo`，因此对外暴露的规范地址是无后缀形式：
+
+- 每个页面带 `<link rel="canonical">`，指向 `https://zhaoyatao.com/<page>`（首页为 `/`）
+- `sitemap.xml` 只列无后缀地址
+- 改内容后跑 `python3 build_sitemap.py` 刷新
 
 ## 分支
 
@@ -58,7 +71,7 @@ python3 -m http.server 8000
 
 1. 新建 `foo.txt` 写内容；需要排版时再包一层 `foo.html`
 2. 在 `index.html` 对应分组的列表里加一条 `li`
-3. 在仓库根目录跑 `python3 build_search_index.py` 更新搜索索引
+3. 在仓库根目录跑 `python3 build_search_index.py` 与 `python3 build_sitemap.py`
 4. push 到 `0.2`，两条链路自动发布
 
 ## 说明
