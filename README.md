@@ -1,0 +1,63 @@
+# arthur1573.github.io
+
+个人技术笔记站点。纯静态文件，没有构建步骤，仓库根目录即站点根目录。
+
+共 76 个文件：24 个 HTML 页面、47 个 TXT 原始笔记、若干配套脚本。
+
+## 站点入口
+
+| 地址 | 后端 |
+|---|---|
+| https://arthur1573.github.io/ | GitHub Pages |
+| https://zhaoyatao.com/ | Cloudflare Pages 项目 `html` |
+
+两个入口发布的是同一份内容。
+
+## 目录约定
+
+- `index.html` — 首页，按主题分组列出全部笔记
+- `*.html` — 带排版的笔记页，每页自带 `<!DOCTYPE html>`、`charset`、`viewport`
+- `*.txt` — 原始笔记，内容多为终端输出与配置片段，方便直接复制
+- `*.py` / `*.c` — 与笔记配套的小脚本
+
+## 分支
+
+| 分支 | 用途 |
+|---|---|
+| `0.2` | 当前主线，默认分支，也是 Pages 的生产分支 |
+| `0.1` | `main` 的完整快照（旧版站点），用于回退 |
+| `main` | 已停更，内容与 `0.1` 相同 |
+
+回退到旧版内容（保留历史，可再切回）：
+
+```bash
+git checkout 0.2
+git revert <要抵消的提交>
+git push
+```
+
+## 部署
+
+两条链路都从 `0.2` 出发，push 即上线：
+
+1. **GitHub Pages** — `.github/workflows/static.yml` 把仓库根目录整包上传，触发分支为 `main`、`0.2`。
+2. **Cloudflare Pages** — 项目 `html`（`html-d9h.pages.dev`）绑定本仓库，`production_branch` 为 `0.2`，自定义域名 `zhaoyatao.com`、`www.zhaoyatao.com`。
+
+没有构建命令，也没有输出目录，发布的就是仓库根目录原样内容，因此 `.github/`、`*.txt` 也会一并公开。
+
+## 本地预览
+
+```bash
+python3 -m http.server 8000
+```
+
+## 新增一篇笔记
+
+1. 新建 `foo.txt` 写内容；需要排版时再包一层 `foo.html`
+2. 在 `index.html` 对应分组的列表里加一条 `li`
+3. push 到 `0.2`，两条链路自动发布
+
+## 说明
+
+- 页面之间不做构建期依赖，单页可直接打开，样式全部内联，无外部 CSS 依赖。
+- 仓库内容不含统计代码；Cloudflare 侧会在响应里注入 Pages Web Analytics 信标与 Rocket Loader 脚本，这部分不在仓库中，也不影响本地打开。
