@@ -2,7 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.ico">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Django + gunicorn + nginx 服务端部署：处理端口占用、装 nginx、写 gunicorn 与站点配置。">
 <meta name="color-scheme" content="light dark">
 <title>django | gunicorn + nginx 部署 · arthur1573.github.io</title>
 </head>
@@ -11,9 +13,9 @@
 
 
 <center>
-<h1>
+<div>
 <a href = "index.html">index</a>
-</h1>
+</div>
 </center>
 <br/>
 <br/>
@@ -30,11 +32,11 @@
 
 
 
-<h1>
+<div>
 <div style="text-align:right;">
 <a href="#bottom" >go to bottom</a>
 </div>
-</h1>
+</div>
 
 
 
@@ -79,7 +81,7 @@ https://www.youtube.com/watch?v=YnrgBeIRtvo&ab_channel=DotJA
 
 
 
-<h1> # prepare knowledge </h1>
+<h2> # prepare knowledge </h2>
 
 # kill a port:8000
 	lsof -i:8000
@@ -102,7 +104,7 @@ https://www.youtube.com/watch?v=YnrgBeIRtvo&ab_channel=DotJA
 
 
 
-<h1># install nginx & requirements</h1>
+<h2># install nginx & requirements</h2>
 
 apt install nginx
 apt install python3-venv
@@ -129,7 +131,7 @@ pip install gunicorn
 
 
 
-<h1> # start with setting Django </h1>
+<h2> # start with setting Django </h2>
 
 django-admin startproject myproject
 
@@ -164,7 +166,7 @@ nano myproject/myproject/settings.py
 
 
 
-<h1> # edit this to setup gunicorn</h1>
+<h2> # edit this to setup gunicorn</h2>
 
 cd myproject/
 # where the manage.py is here
@@ -201,7 +203,7 @@ bg
 
 
 
-<h1> # setup nginx </h1>
+<h2> # setup nginx </h2>
 service nginx start
 
 
@@ -289,11 +291,11 @@ done
 
 
 
-<h1>
+<div>
 <div style="text-align:right;">
 <a href="#top">back to top</a>
 </div>
-</h1>
+</div>
 
 <a name="bottom"></a>
 </h1>

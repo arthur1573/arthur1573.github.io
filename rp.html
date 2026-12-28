@@ -1,31 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>random password</title>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="在线随机密码生成器：用浏览器 Crypto API 本地生成，长度可调，不经过服务器。">
+<meta name="color-scheme" content="light dark">
+<title>随机密码生成器 · arthur1573.github.io</title>
+<style>
+:root { color-scheme: light dark; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  box-sizing: border-box; width: 100%; max-width: 46rem; margin: 0 auto;
+  padding: 2rem 1rem 4rem; overflow-wrap: break-word;
+  font: 16px/1.65 -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+}
+h1 { font-size: 1.5rem; margin: 0 0 .35rem; }
+.sub { color: #6a6a6a; font-size: .9rem; margin: 0 0 1.6rem; }
+#random-string {
+  font: 700 1.35rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  word-break: break-all; padding: 1rem 1.1rem; margin: 0 0 1.2rem;
+  border: 1px solid #d8d8d8; border-radius: 8px; min-height: 1.4em;
+  background: rgba(127,127,127,.07);
+}
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 0 0 1.2rem; }
+button {
+  font: inherit; font-size: .92rem; padding: .45rem .95rem; cursor: pointer;
+  border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit;
+}
+button:hover { background: rgba(127,127,127,.12); }
+button.primary { background: #0f4d2a; border-color: #0f4d2a; color: #fff; }
+button.primary:hover { background: #14663a; }
+label { font-size: .92rem; }
+select { font: inherit; font-size: .92rem; padding: .3rem .4rem; border-radius: 6px; }
+#status { font-size: .85rem; color: #6a6a6a; min-height: 1.2em; }
+a:link { color: #0a6b0a; text-decoration: none; }
+a:visited { color: #8a4b00; text-decoration: none; }
+a:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) {
+  body { background: #16181a; color: #e6e6e6; }
+  #random-string { border-color: #3a3f42; }
+  button.primary { background: #1f7a45; border-color: #1f7a45; }
+  a:link { color: #65c466; }
+  a:visited { color: #d9a05b; }
+}
+</style>
 </head>
 <body>
-    <!-- <h1>random password</h1>  -->
-    <p id="random-string"></p>
-    <script>
-        function generateRandomString(length = 16) {
-            <!-- const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'; -->
-            <!-- remove some character i do not like: I, l,   -->
-            <!-- add some sign: @, $, %, &, *, #-->
-            const characters = 'ABCDEFGHJKLMNOPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789@$%&*#';
+<h1>随机密码生成器</h1>
+<p class="sub">用浏览器自带的 Crypto API 在本地生成，不经过服务器，刷新即换新。</p>
+<p id="random-string"></p>
+<div class="row">
+  <label for="len">长度</label>
+  <select id="len">
+    <option value="12">12</option>
+    <option value="16" selected>16</option>
+    <option value="24">24</option>
+    <option value="32">32</option>
+  </select>
+  <button class="primary" id="gen">重新生成</button>
+  <button id="copy">复制</button>
+</div>
+<p id="status"></p>
+<p class="sub">字符集排除了容易混淆的 I l o O 0，共 24 大写 + 24 小写 + 9 数字 + 6 符号 = 63 个字符。</p>
+<p><a href="index.html">← 回首页</a></p>
+<script>
+// 排除易混字符：I l o O 0；保留 @ $ % & * # 七个符号
+const CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz123456789@$%&*#';
 
-            let result = '';
-            for (let i = 0; i < length; i++) {
-                result += characters.charAt(Math.floor(Math.random() * characters.length));
-            }
-            return result;
-        }
+function randomInt(max) {
+  // 拒绝采样，避免取模偏差
+  const limit = Math.floor(4294967296 / max) * max;
+  const buf = new Uint32Array(1);
+  let v;
+  do { crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit);
+  return v % max;
+}
 
-        document.getElementById('random-string').textContent = generateRandomString();
-    </script>
+function generate(len) {
+  let out = '';
+  for (let i = 0; i < len; i++) out += CHARS[randomInt(CHARS.length)];
+  return out;
+}
+
+const out = document.getElementById('random-string');
+const status = document.getElementById('status');
+const lenSel = document.getElementById('len');
+
+function refresh() {
+  out.textContent = generate(Number(lenSel.value));
+  status.textContent = '';
+}
+
+document.getElementById('gen').addEventListener('click', refresh);
+
+document.getElementById('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(out.textContent);
+    status.textContent = '已复制到剪贴板';
+  } catch (e) {
+    const r = document.createRange(); r.selectNodeContents(out);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    status.textContent = '已选中，按 Ctrl/Cmd + C 复制';
+  }
+});
+
+lenSel.addEventListener('change', refresh);
+refresh();
+</script>
 </body>
 </html>
-
-
-

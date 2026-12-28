@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="页面不存在。这里只有备份的链接与站内搜索入口。">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>页面不存在 · arthur1573.github.io</title>
+<style>
+:root { color-scheme: light dark; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  box-sizing: border-box; width: 100%; max-width: 46rem; margin: 0 auto;
+  padding: 3rem 1rem 4rem; overflow-wrap: break-word;
+  font: 16px/1.65 -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+}
+h1 { font-size: 1.5rem; margin: 0 0 .35rem; }
+.sub { color: #6a6a6a; font-size: .9rem; margin: 0 0 1.6rem; }
+code { font: .92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+       background: rgba(127,127,127,.12); padding: .1em .35em; border-radius: 4px; }
+h2 { font-size: 1.05rem; margin: 1.9rem 0 .5rem; padding-bottom: .3rem;
+     border-bottom: 2px solid currentColor; }
+ul { padding-left: 1.1rem; margin: 0; }
+li { padding: .15rem 0; }
+a:link { color: #0a6b0a; text-decoration: none; }
+a:visited { color: #8a4b00; text-decoration: none; }
+a:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) {
+  body { background: #16181a; color: #e6e6e6; }
+  a:link { color: #65c466; }
+  a:visited { color: #d9a05b; }
+}
+</style>
+</head>
+<body>
+<h1>这个页面不在了</h1>
+<p class="sub">链接可能已经改过，或者只是敲错了地址。</p>
+
+<h2>接下来</h2>
+<ul>
+  <li><a href="/index.html">回首页看全部笔记</a></li>
+  <li><a href="/search.html">到搜索页按关键词找</a></li>
+  <li><a href="/about.html">关于这个站点</a></li>
+</ul>
+
+<h2>常见入口</h2>
+<ul>
+  <li><a href="/linux_notes.html">linux 笔记</a> · <a href="/secure_shell.html">ssh 笔记</a> · <a href="/nginx_reverse_proxy.html">nginx 反向代理</a></li>
+  <li><a href="/h3c_switch_commands.html">h3c 交换机命令</a> · <a href="/vim_notes.html">vim 笔记</a> · <a href="/rp.html">随机密码生成器</a></li>
+</ul>
+
+<p class="sub">请求的地址：<code id="miss">—</code></p>
+<script>
+  document.getElementById('miss').textContent = location.pathname;
+</script>
+</body>
+</html>
