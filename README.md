@@ -40,24 +40,25 @@
 
 | 分支 | 用途 |
 |---|---|
-| `0.2` | 当前主线，默认分支，也是 Pages 的生产分支 |
+| `0.3` | 当前主线，默认分支，也是 GitHub Pages 与 Cloudflare Pages 的生产分支 |
+| `0.2` | 上一版主线（站内搜索、P0/P1 修复完成时的状态），只留历史 |
 | `0.1` | `main` 的完整快照（旧版站点），用于回退 |
 | `main` | 已停更，内容与 `0.1` 相同 |
 
 回退到旧版内容（保留历史，可再切回）：
 
 ```bash
-git checkout 0.2
+git checkout 0.3
 git revert <要抵消的提交>
 git push
 ```
 
 ## 部署
 
-两条链路都从 `0.2` 出发，push 即上线：
+两条链路都从 `0.3` 出发，push 即上线：
 
-1. **GitHub Pages** — `.github/workflows/static.yml` 把仓库根目录整包上传，触发分支为 `main`、`0.2`。
-2. **Cloudflare Pages** — 项目 `html`（`html-d9h.pages.dev`）绑定本仓库，`production_branch` 为 `0.2`，自定义域名 `zhaoyatao.com`、`www.zhaoyatao.com`。
+1. **GitHub Pages** — `.github/workflows/static.yml` 把仓库根目录整包上传，触发分支只有 `0.3`（`github-pages` 环境的允许分支也需包含 `0.3`）。
+2. **Cloudflare Pages** — 项目 `html`（`html-d9h.pages.dev`）绑定本仓库，`production_branch` 为 `0.3`，自定义域名 `zhaoyatao.com`、`www.zhaoyatao.com`。
 
 没有构建命令，也没有输出目录，发布的就是仓库根目录原样内容，因此 `.github/`、`*.txt` 也会一并公开。
 
@@ -72,7 +73,7 @@ python3 -m http.server 8000
 1. 新建 `foo.txt` 写内容；需要排版时再包一层 `foo.html`
 2. 在 `index.html` 对应分组的列表里加一条 `li`
 3. 在仓库根目录跑 `python3 build_search_index.py` 与 `python3 build_sitemap.py`
-4. push 到 `0.2`，两条链路自动发布
+4. push 到 `0.3`，两条链路自动发布
 
 ## 说明
 
