@@ -18,6 +18,9 @@
 - `index.html` — 首页，按主题分组列出全部笔记
 - `*.html` — 带排版的笔记页，每页自带 `<!DOCTYPE html>`、`charset`、`viewport`
 - `*.txt` — 原始笔记，内容多为终端输出与配置片段，方便直接复制
+- `search.html` — 站内搜索页，纯前端匹配，数据来自 `search-index.json`
+- `search-index.json` — 搜索索引（标题、分组、日期、正文摘要），由脚本生成
+- `build_search_index.py` — 从 `index.html` 目录结构重新生成索引
 - `*.py` / `*.c` — 与笔记配套的小脚本
 
 ## 分支
@@ -55,7 +58,8 @@ python3 -m http.server 8000
 
 1. 新建 `foo.txt` 写内容；需要排版时再包一层 `foo.html`
 2. 在 `index.html` 对应分组的列表里加一条 `li`
-3. push 到 `0.2`，两条链路自动发布
+3. 在仓库根目录跑 `python3 build_search_index.py` 更新搜索索引
+4. push 到 `0.2`，两条链路自动发布
 
 ## 说明
 
